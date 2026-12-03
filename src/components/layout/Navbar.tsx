@@ -1,15 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { type PortfolioChapterId } from "@/config/chapters";
 import { PHASE_THREE_ANCHORS, SITE_IDENTITY } from "@/config/site";
 import { scrollToChapter, subscribeScroll } from "@/lib/scroll/scrollStore";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function Navbar() {
+  const pathname = usePathname();
+  const router = useRouter();
+  const isHomeRoute = pathname === "/";
+
   const [scrolled, setScrolled] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     return subscribeScroll((snapshot) => {
@@ -21,11 +27,31 @@ export function Navbar() {
     });
   }, []);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [mobileMenuOpen]);
+
+  const effectiveActiveIndex = pathname.startsWith("/projects") ? 3 : activeIndex;
+
   const handleNavigate = (
     chapterId: PortfolioChapterId,
     fallbackProgress: number
   ) => {
     setMobileMenuOpen(false);
+    if (!isHomeRoute) {
+      router.push(chapterId === "zenith" ? "/" : `/#${chapterId}`);
+      return;
+    }
     scrollToChapter(chapterId, fallbackProgress);
   };
 
@@ -46,9 +72,10 @@ export function Navbar() {
         <button
           type="button"
           onClick={() => handleNavigate("zenith", 0)}
+          aria-label={`${SITE_IDENTITY.name} — Return to top`}
           className="group inline-flex shrink-0 items-center gap-3 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal"
         >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-hairline font-display text-[11px] font-semibold tracking-wider text-ink transition-colors duration-200 group-hover:border-hairline-strong">
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-hairline font-display text-[11px] font-semibold tracking-wider text-ink transition-colors duration-250 group-hover:border-ink group-hover:bg-ink group-hover:text-canvas">
             {SITE_IDENTITY.monogram}
           </span>
           <span className="hidden h-3.5 w-px bg-hairline sm:inline-block" />
@@ -57,20 +84,20 @@ export function Navbar() {
           </span>
         </button>
 
-        {/* Desktop spatial waypoints */}
+        {/* Desktop spatial waypoints with animated active & hover underlines */}
         <div className="hidden items-center gap-4 lg:flex xl:gap-6">
           {PHASE_THREE_ANCHORS.map((anchor, index) => {
-            const isActive = index === activeIndex;
+            const isActive = index === effectiveActiveIndex;
             return (
               <button
                 key={anchor.id}
                 type="button"
                 onClick={() => handleNavigate(anchor.id, anchor.progress)}
                 aria-current={isActive ? "location" : undefined}
-                className={`group inline-flex items-center gap-1.5 py-1 text-[11px] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal ${
+                className={`group relative inline-flex items-center gap-1.5 py-1.5 text-[11px] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:bg-ink after:transition-transform after:duration-300 after:ease-out ${
                   isActive
-                    ? "text-ink"
-                    : "text-ink-muted hover:text-ink-secondary"
+                    ? "text-ink after:scale-x-100"
+                    : "text-ink-muted hover:text-ink-secondary after:scale-x-0 hover:after:scale-x-75 focus-visible:after:scale-x-100"
                 }`}
               >
                 <span className="font-mono text-[10px] tracking-[0.12em] opacity-75">
@@ -81,8 +108,10 @@ export function Navbar() {
                 </span>
                 <span
                   aria-hidden="true"
-                  className={`h-1 w-1 rounded-full bg-current transition-opacity duration-200 ${
-                    isActive ? "opacity-100" : "opacity-0 group-hover:opacity-40"
+                  className={`h-1 w-1 rounded-full bg-current transition-all duration-250 ${
+                    isActive
+                      ? "scale-100 opacity-100"
+                      : "scale-50 opacity-0 group-hover:scale-100 group-hover:opacity-45"
                   }`}
                 />
               </button>
@@ -94,6 +123,7 @@ export function Navbar() {
           <ThemeToggle />
 
           <button
+            ref={menuButtonRef}
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
@@ -130,14 +160,14 @@ export function Navbar() {
           </p>
           <div className="flex flex-col divide-y divide-hairline">
             {PHASE_THREE_ANCHORS.map((anchor, index) => {
-              const isActive = index === activeIndex;
+              const isActive = index === effectiveActiveIndex;
               return (
                 <button
                   key={anchor.id}
                   type="button"
                   onClick={() => handleNavigate(anchor.id, anchor.progress)}
                   aria-current={isActive ? "location" : undefined}
-                  className="flex items-center justify-between py-3 text-left"
+                  className="flex items-center justify-between py-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                 >
                   <span className="flex items-center gap-3">
                     <span className="font-mono text-xs text-ink-muted">

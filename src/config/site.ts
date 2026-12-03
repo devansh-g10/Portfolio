@@ -1,4 +1,5 @@
 import { PORTFOLIO_CHAPTERS, type PortfolioChapterId } from "./chapters";
+import { PERSONAL_PROFILE } from "./profile";
 
 export interface SpatialNavAnchor {
   id: PortfolioChapterId;
@@ -8,12 +9,11 @@ export interface SpatialNavAnchor {
 }
 
 export const SITE_IDENTITY = {
-  name: "Devansh Maheshwari",
-  monogram: "DM",
-  role: "Software Engineer & ML Developer",
-  statement:
-    "Building resilient distributed software, applied machine learning systems, and real-time interactive web architectures.",
-  phaseTag: "Phase 03 · Cinematic Scroll Engine",
+  name: PERSONAL_PROFILE.name,
+  monogram: PERSONAL_PROFILE.monogram,
+  role: PERSONAL_PROFILE.role,
+  statement: PERSONAL_PROFILE.introduction,
+  phaseTag: PERSONAL_PROFILE.brandTitle,
   domainLabel: "Systems / Machine Intelligence / WebGL",
   copyrightYear: 2026,
 } as const;

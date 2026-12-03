@@ -5,6 +5,7 @@ import { ChapterSection } from "@/components/animation/ChapterSection";
 import { MaskedTextReveal } from "@/components/animation/MaskedTextReveal";
 import { ScrollParallax } from "@/components/animation/ScrollParallax";
 import { ScrollReveal } from "@/components/animation/ScrollReveal";
+import { SocialLinks } from "@/components/hero/SocialLinks";
 import { scrollToChapter } from "@/lib/scroll/scrollStore";
 
 function splitHeadlineLines(text: string): string[] {
@@ -18,12 +19,12 @@ function splitHeadlineLines(text: string): string[] {
 }
 
 export function ChapterMarkers() {
-  const chapters = PORTFOLIO_CHAPTERS.slice(1);
+  const chapters = PORTFOLIO_CHAPTERS.slice(5);
 
   return (
     <div className="relative z-10 w-full">
       {chapters.map((chapter, offsetIndex) => {
-        const chapterIndex = offsetIndex + 1;
+        const chapterIndex = offsetIndex + 5;
         const isRight = chapter.layoutAlign === "right";
         const isCenter = chapter.layoutAlign === "center";
         const isLast = chapter.id === "achievements";
@@ -76,14 +77,17 @@ export function ChapterMarkers() {
 
               {isLast && (
                 <ScrollReveal variant="fade-up" y={16} delay={0.08}>
-                  <button
-                    type="button"
-                    onClick={() => scrollToChapter("zenith", 0)}
-                    className="mt-2 inline-flex h-10 items-center gap-2.5 rounded-full border border-hairline-strong bg-surface px-5 font-mono text-[11px] uppercase tracking-[0.18em] text-ink backdrop-blur-md transition-colors duration-200 hover:bg-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
-                  >
-                    <span>Return to Zenith</span>
-                    <span aria-hidden="true">↑</span>
-                  </button>
+                  <div className="mt-2 flex flex-col items-center gap-6">
+                    <SocialLinks className="justify-center" />
+                    <button
+                      type="button"
+                      onClick={() => scrollToChapter("zenith", 0)}
+                      className="inline-flex h-10 items-center gap-2.5 rounded-full border border-hairline-strong bg-surface px-5 font-mono text-[11px] uppercase tracking-[0.18em] text-ink backdrop-blur-md transition-colors duration-200 hover:bg-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+                    >
+                      <span>Back to top</span>
+                      <span aria-hidden="true">↑</span>
+                    </button>
+                  </div>
                 </ScrollReveal>
               )}
             </div>

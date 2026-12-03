@@ -27,21 +27,41 @@ function queryRevealGroups() {
   const eyebrows = Array.from(
     document.querySelectorAll<HTMLElement>("[data-intro-eyebrow]")
   );
-  const lines = Array.from(
-    document.querySelectorAll<HTMLElement>("[data-intro-line]")
+  const chars = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-hero-char]")
   );
-  const statement = document.querySelector<HTMLElement>(
-    "[data-intro-statement]"
+  const words = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-hero-word]")
   );
+  const cta = document.querySelector<HTMLElement>("[data-hero-cta]");
+  const social = document.querySelector<HTMLElement>("[data-hero-social]");
+  const portrait = document.querySelector<HTMLElement>("[data-hero-portrait]");
   const indicator = document.querySelector<HTMLElement>(
     "[data-intro-indicator]"
   );
 
-  const all = [navbar, ...eyebrows, ...lines, statement, indicator].filter(
-    (el): el is HTMLElement => el !== null
-  );
+  const all = [
+    navbar,
+    ...eyebrows,
+    ...chars,
+    ...words,
+    cta,
+    social,
+    portrait,
+    indicator,
+  ].filter((el): el is HTMLElement => el !== null);
 
-  return { navbar, eyebrows, lines, statement, indicator, all };
+  return {
+    navbar,
+    eyebrows,
+    chars,
+    words,
+    cta,
+    social,
+    portrait,
+    indicator,
+    all,
+  };
 }
 
 export function IntroOrchestrator() {
@@ -68,7 +88,7 @@ export function IntroOrchestrator() {
       document.documentElement.dataset.intro = "done";
       const { all } = queryRevealGroups();
       if (all.length > 0) {
-        gsap.set(all, { clearProps: "transform,opacity,visibility" });
+        gsap.set(all, { clearProps: "transform,opacity,visibility,clipPath" });
       }
       ScrollTrigger.refresh();
       return;
@@ -102,7 +122,7 @@ export function IntroOrchestrator() {
 
       const { all } = queryRevealGroups();
       if (all.length > 0) {
-        gsap.set(all, { clearProps: "transform,opacity,visibility" });
+        gsap.set(all, { clearProps: "transform,opacity,visibility,clipPath" });
       }
       ScrollTrigger.refresh();
     };
@@ -119,7 +139,7 @@ export function IntroOrchestrator() {
       const { all } = queryRevealGroups();
 
       if (all.length > 0) {
-        gsap.set(all, { autoAlpha: 0, y: 14 });
+        gsap.set(all, { autoAlpha: 0, y: 12 });
       }
       setIntroPhase("revealing");
       document.documentElement.dataset.intro = "done";
@@ -161,12 +181,12 @@ export function IntroOrchestrator() {
           {
             autoAlpha: 1,
             y: 0,
-            duration: 0.4,
-            stagger: 0.035,
+            duration: 0.36,
+            stagger: 0.008,
             ease: "power3.out",
-            clearProps: "transform,opacity,visibility",
+            clearProps: "transform,opacity,visibility,clipPath",
           },
-          0.1
+          0.08
         );
       }
     };
@@ -183,8 +203,17 @@ export function IntroOrchestrator() {
       const preloaderRing = document.querySelector<HTMLElement>(
         "[data-preloader-ring]"
       );
-      const { navbar, eyebrows, lines, statement, indicator, all } =
-        queryRevealGroups();
+      const {
+        navbar,
+        eyebrows,
+        chars,
+        words,
+        cta,
+        social,
+        portrait,
+        indicator,
+        all,
+      } = queryRevealGroups();
 
       masterTl = gsap.timeline({
         onComplete: finalizeIntro,
@@ -279,15 +308,38 @@ export function IntroOrchestrator() {
         "hyperspace+=0.06"
       );
 
-      // Stage 3: Staggered homepage reveal overlapping camera deceleration
+      // Stage 3: Staggered Phase 4 hero typography & UI reveal overlapping camera deceleration
       masterTl.call(
         () => {
           setIntroPhase("revealing");
           if (all.length > 0) {
-            gsap.set(all, { autoAlpha: 0, y: 20 });
+            gsap.set(all, { autoAlpha: 0, y: 18 });
           }
           if (navbar) {
             gsap.set(navbar, { autoAlpha: 0, y: -14 });
+          }
+          if (chars.length > 0) {
+            gsap.set(chars, {
+              autoAlpha: 0,
+              yPercent: 112,
+              y: 0,
+              rotateX: 22,
+              transformPerspective: 800,
+            });
+          }
+          if (words.length > 0) {
+            gsap.set(words, {
+              autoAlpha: 0,
+              yPercent: 110,
+              y: 0,
+            });
+          }
+          if (portrait) {
+            gsap.set(portrait, {
+              autoAlpha: 0,
+              y: 0,
+              clipPath: "inset(14% 0% 0% 0%)",
+            });
           }
           document.documentElement.dataset.intro = "done";
         },
@@ -301,7 +353,7 @@ export function IntroOrchestrator() {
           {
             autoAlpha: 1,
             y: 0,
-            duration: 0.65,
+            duration: 0.62,
             ease: "power3.out",
             clearProps: "transform,opacity,visibility",
           },
@@ -315,7 +367,7 @@ export function IntroOrchestrator() {
           {
             autoAlpha: 1,
             y: 0,
-            duration: 0.62,
+            duration: 0.58,
             stagger: 0.04,
             ease: "power3.out",
             clearProps: "transform,opacity,visibility",
@@ -324,32 +376,76 @@ export function IntroOrchestrator() {
         );
       }
 
-      if (lines.length > 0) {
+      if (chars.length > 0) {
         masterTl.to(
-          lines,
+          chars,
           {
             autoAlpha: 1,
-            y: 0,
-            duration: 0.72,
-            stagger: 0.09,
+            yPercent: 0,
+            rotateX: 0,
+            duration: 0.66,
+            stagger: 0.02,
             ease: "power3.out",
             clearProps: "transform,opacity,visibility",
           },
-          "hyperspace+=1.15"
+          "hyperspace+=1.14"
         );
       }
 
-      if (statement) {
+      if (words.length > 0) {
         masterTl.to(
-          statement,
+          words,
           {
             autoAlpha: 1,
-            y: 0,
-            duration: 0.65,
+            yPercent: 0,
+            duration: 0.56,
+            stagger: 0.02,
             ease: "power3.out",
             clearProps: "transform,opacity,visibility",
           },
           "hyperspace+=1.32"
+        );
+      }
+
+      if (cta) {
+        masterTl.to(
+          cta,
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.56,
+            ease: "power3.out",
+            clearProps: "transform,opacity,visibility",
+          },
+          "hyperspace+=1.48"
+        );
+      }
+
+      if (social) {
+        masterTl.to(
+          social,
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.52,
+            ease: "power3.out",
+            clearProps: "transform,opacity,visibility",
+          },
+          "hyperspace+=1.56"
+        );
+      }
+
+      if (portrait) {
+        masterTl.to(
+          portrait,
+          {
+            autoAlpha: 1,
+            clipPath: "inset(0% 0% 0% 0%)",
+            duration: 0.78,
+            ease: "power3.out",
+            clearProps: "transform,opacity,visibility,clipPath",
+          },
+          "hyperspace+=1.35"
         );
       }
 
@@ -359,11 +455,11 @@ export function IntroOrchestrator() {
           {
             autoAlpha: 1,
             y: 0,
-            duration: 0.6,
+            duration: 0.54,
             ease: "power3.out",
             clearProps: "transform,opacity,visibility",
           },
-          "hyperspace+=1.42"
+          "hyperspace+=1.62"
         );
       }
     });

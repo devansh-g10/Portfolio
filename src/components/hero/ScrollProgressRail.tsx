@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
 import { PORTFOLIO_CHAPTERS } from "@/config/chapters";
 import { useHasMounted } from "@/hooks/useHasMounted";
 import {
@@ -10,6 +11,7 @@ import {
 import { subscribeScroll } from "@/lib/scroll/scrollStore";
 
 export function ScrollProgressRail() {
+  const pathname = usePathname();
   const mounted = useHasMounted();
   const introPhase = useSyncExternalStore(
     subscribeIntroUI,
@@ -52,7 +54,7 @@ export function ScrollProgressRail() {
     });
   }, [introPhase]);
 
-  if (!mounted || introPhase !== "complete") {
+  if (!mounted || introPhase !== "complete" || pathname !== "/") {
     return null;
   }
 
@@ -67,7 +69,7 @@ export function ScrollProgressRail() {
         ref={labelRef}
         className="font-mono text-[10px] tracking-[0.18em] text-ink-secondary"
       >
-        01/06 · ZENITH
+        01/{String(PORTFOLIO_CHAPTERS.length).padStart(2, "0")} · HOME
       </span>
       <span className="h-2.5 w-px bg-hairline" aria-hidden="true" />
       <div className="relative h-px w-12 overflow-hidden bg-[var(--track-rail)] sm:w-20">

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
@@ -12,6 +13,7 @@ import {
 import {
   registerScrollToHandler,
   registerScrollToTargetHandler,
+  setActiveChapter,
   setPointerNormalized,
   setScrollProgress,
 } from "@/lib/scroll/scrollStore";
@@ -21,7 +23,9 @@ interface SmoothScrollProviderProps {
 }
 
 export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
+  const pathname = usePathname();
   const reducedMotion = useReducedMotion();
+  const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -36,6 +40,7 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
         smoothWheel: true,
         touchMultiplier: 1.35,
       });
+      lenisRef.current = lenis;
 
       lenis.on("scroll", ScrollTrigger.update);
 
@@ -171,9 +176,35 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
       }
       if (lenis) {
         lenis.destroy();
+        if (lenisRef.current === lenis) {
+          lenisRef.current = null;
+        }
       }
     };
   }, [reducedMotion]);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+      const hash = window.location.hash.replace(/^#/, "");
+      if (pathname === "/" && hash) {
+        const target = document.getElementById(hash);
+        if (target) {
+          if (lenisRef.current && !reducedMotion) {
+            lenisRef.current.scrollTo(target, { immediate: true });
+          } else {
+            target.scrollIntoView({ behavior: "auto", block: "start" });
+          }
+          ScrollTrigger.refresh();
+        }
+      } else if (pathname.startsWith("/projects")) {
+        setActiveChapter("projects", 3);
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
+    }, 60);
+
+    return () => window.clearTimeout(timer);
+  }, [pathname, reducedMotion]);
 
   return <>{children}</>;
 }

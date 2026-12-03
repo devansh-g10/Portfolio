@@ -4,7 +4,8 @@ export type PortfolioChapterId =
   | "skills"
   | "projects"
   | "experience"
-  | "achievements";
+  | "achievements"
+  | "coding";
 
 export interface ChapterCameraWaypoint {
   position: readonly [number, number, number];
@@ -51,11 +52,11 @@ export const PORTFOLIO_CHAPTERS: readonly PortfolioChapterConfig[] = [
   {
     id: "zenith",
     index: "01",
-    label: "Zenith",
+    label: "Home",
     eyebrow: "Software Engineer & ML Developer",
     placeholderTitle: "Devansh Maheshwari",
     placeholderSummary:
-      "Building resilient distributed software, applied machine learning systems, and real-time interactive web architectures.",
+      "I build intelligent software, machine learning solutions, and interactive digital experiences.",
     layoutAlign: "left",
     waypointProgress: 0,
     camera: {
@@ -77,10 +78,10 @@ export const PORTFOLIO_CHAPTERS: readonly PortfolioChapterConfig[] = [
     id: "about",
     index: "02",
     label: "About",
-    eyebrow: "Chapter 02 · Architecture & Philosophy",
-    placeholderTitle: "Engineering at the intersection of systems and cognition.",
+    eyebrow: "02 / About Me",
+    placeholderTitle: "Building software. Engineering intelligence.",
     placeholderSummary:
-      "Reserved scroll stage for personal narrative, core engineering principles, and future 3D focal framing.",
+      "Personal engineering ethos, software foundations, and human-centered machine intelligence.",
     layoutAlign: "left",
     waypointProgress: 0.2,
     camera: {
@@ -90,23 +91,23 @@ export const PORTFOLIO_CHAPTERS: readonly PortfolioChapterConfig[] = [
       roll: -0.025,
     },
     environment: {
-      fogMultiplier: 0.94,
-      keyLightMultiplier: 1.08,
-      rimLightMultiplier: 1.15,
-      glowOpacityMultiplier: 1.06,
-      glowScale: 1.05,
-      dustTiltY: 0.14,
+      fogMultiplier: 0.92,
+      keyLightMultiplier: 1.12,
+      rimLightMultiplier: 1.2,
+      glowOpacityMultiplier: 1.08,
+      glowScale: 1.06,
+      dustTiltY: 0.16,
     },
   },
   {
     id: "skills",
     index: "03",
     label: "Skills",
-    eyebrow: "Chapter 03 · Technical Stack",
-    placeholderTitle: "Systems, machine intelligence, and real-time graphics.",
+    eyebrow: "03 / Technical Expertise",
+    placeholderTitle: "My Expertise",
     placeholderSummary:
-      "Reserved scroll stage for layered technical capabilities and interactive domain instrumentation.",
-    layoutAlign: "right",
+      "Core capabilities spanning software engineering, AI/ML, full-stack development, and tooling.",
+    layoutAlign: "center",
     waypointProgress: 0.4,
     camera: {
       position: [-1.55, 0.42, 6.1],
@@ -115,12 +116,12 @@ export const PORTFOLIO_CHAPTERS: readonly PortfolioChapterConfig[] = [
       roll: 0.028,
     },
     environment: {
-      fogMultiplier: 0.88,
-      keyLightMultiplier: 1.16,
-      rimLightMultiplier: 1.25,
-      glowOpacityMultiplier: 1.12,
-      glowScale: 1.12,
-      dustTiltY: 0.32,
+      fogMultiplier: 0.86,
+      keyLightMultiplier: 1.22,
+      rimLightMultiplier: 1.32,
+      glowOpacityMultiplier: 1.15,
+      glowScale: 1.15,
+      dustTiltY: 0.34,
     },
   },
   {
@@ -152,11 +153,11 @@ export const PORTFOLIO_CHAPTERS: readonly PortfolioChapterConfig[] = [
     id: "experience",
     index: "05",
     label: "Experience",
-    eyebrow: "Chapter 05 · Engineering Trajectory",
-    placeholderTitle: "Applied research, production delivery, and technical ownership.",
+    eyebrow: "04 / My Journey",
+    placeholderTitle: "Every step. A new milestone.",
     placeholderSummary:
-      "Reserved scroll stage for chronological roles, engineering impact, and system scale milestones.",
-    layoutAlign: "right",
+      "Chronological software engineering trajectory and verified computer science education.",
+    layoutAlign: "left",
     waypointProgress: 0.8,
     camera: {
       position: [-0.95, 0.24, 2.35],
@@ -165,11 +166,11 @@ export const PORTFOLIO_CHAPTERS: readonly PortfolioChapterConfig[] = [
       roll: 0.022,
     },
     environment: {
-      fogMultiplier: 0.9,
-      keyLightMultiplier: 1.1,
-      rimLightMultiplier: 1.2,
-      glowOpacityMultiplier: 1.08,
-      glowScale: 1.1,
+      fogMultiplier: 0.88,
+      keyLightMultiplier: 1.14,
+      rimLightMultiplier: 1.24,
+      glowOpacityMultiplier: 1.1,
+      glowScale: 1.12,
       dustTiltY: 0.78,
     },
   },
@@ -177,12 +178,12 @@ export const PORTFOLIO_CHAPTERS: readonly PortfolioChapterConfig[] = [
     id: "achievements",
     index: "06",
     label: "Achievements",
-    eyebrow: "Chapter 06 · Recognition & Horizon",
-    placeholderTitle: "Certifications, research milestones, and next horizons.",
+    eyebrow: "05 / Recognition",
+    placeholderTitle: "Beyond the code.",
     placeholderSummary:
-      "Reserved scroll stage for verified honors, credentials, and direct collaboration channels.",
+      "Learning, building, competing and growing.",
     layoutAlign: "center",
-    waypointProgress: 1.0,
+    waypointProgress: 0.9,
     camera: {
       position: [0.12, 0.12, 0.95],
       target: [0, 0.04, -8.5],
@@ -196,6 +197,21 @@ export const PORTFOLIO_CHAPTERS: readonly PortfolioChapterConfig[] = [
       glowOpacityMultiplier: 1.0,
       glowScale: 1.04,
       dustTiltY: 1.05,
+    },
+  },
+  {
+    id: "coding",
+    index: "07",
+    label: "Coding",
+    eyebrow: "06 / CODING JOURNEY",
+    placeholderTitle: "Consistency builds mastery.",
+    placeholderSummary: "Public contributions and problem solving.",
+    layoutAlign: "left",
+    waypointProgress: 1,
+    camera: { position: [0, 0.1, 0.6], target: [0, 0.04, -8.8], fov: 48, roll: 0 },
+    environment: {
+      fogMultiplier: 0.98, keyLightMultiplier: 1.02, rimLightMultiplier: 1.12,
+      glowOpacityMultiplier: 1, glowScale: 1.04, dustTiltY: 1.1,
     },
   },
 ] as const;
