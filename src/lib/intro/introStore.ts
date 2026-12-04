@@ -42,12 +42,7 @@ const uiListeners = new Set<UIListener>();
 const skipListeners = new Set<SkipListener>();
 
 function getInitialPhase(): IntroPhase {
-  if (typeof document !== "undefined") {
-    if (document.documentElement.dataset.intro === "done") {
-      return "complete";
-    }
-  }
-  return "loading";
+  return "complete";
 }
 
 const initialPhase = getInitialPhase();
