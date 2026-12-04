@@ -102,7 +102,19 @@ export function RecognitionViewer({
     if (!isOpen || activeIndex === null) return;
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
+      if (event.key === "Tab") {
+        const controls = backdropRef.current?.querySelectorAll<HTMLElement>("button:not(:disabled), a[href]");
+        if (!controls?.length) return;
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      } else if (event.key === "Escape") {
         event.preventDefault();
         resetTransform();
         onClose();
@@ -141,22 +153,23 @@ export function RecognitionViewer({
       role="dialog"
       aria-modal="true"
       aria-label={`Document preview: ${currentDoc.title}`}
+      data-lenis-prevent
       data-recognition-viewer
       className="fixed inset-0 z-50 flex flex-col justify-between bg-canvas/95 backdrop-blur-xl"
       onWheel={(e) => e.stopPropagation()}
     >
       {/* Top toolbar */}
-      <div className="flex items-center justify-between gap-4 border-b border-hairline px-4 py-3.5 sm:px-8">
+      <div className="flex flex-col items-stretch justify-between gap-2 border-b sm:flex-row sm:items-center sm:gap-4 border-hairline px-4 py-3.5 sm:px-8">
         <div className="min-w-0">
           <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-muted">
             {activeIndex + 1} / {documents.length} · {currentDoc.statusBadge}
           </p>
-          <h3 className="truncate font-display text-sm font-medium text-ink sm:text-base">
+          <h3 className="font-display sm:truncate text-sm font-medium text-ink sm:text-base">
             {currentDoc.title}
           </h3>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center justify-end gap-2">
           <button
             type="button"
             onClick={handleZoomOut}

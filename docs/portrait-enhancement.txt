@@ -1,0 +1,13 @@
+Home portrait update — 2026-12-05
+
+Method: built-in ImageGen edit (identity-preserve), not the API/CLI fallback.
+Input: public/assets/profile/devansh-home.png (original retained).
+Final asset: public/assets/profile/devansh-home-enhanced.png.
+Actual output: 1254 x 1254 RGB PNG; not a 2K output. The source used an indexed palette; the enhanced file uses full RGB colour.
+This is an AI-enhanced photograph; reconstructed fine details are not guaranteed to reproduce the original exactly.
+Delivery: Next Image quality 95, explicitly allowed in next.config.ts; 828px base image with a density-aware srcset, replacing the previous 384px/q75 desktop response.
+
+Exact ImageGen prompt:
+Use case: identity-preserve. Edit target: the attached portrait for this person's own professional software engineering portfolio. Restore this SAME photograph at high resolution, preferably 2048 x 2048. Remove visible posterization, compression artifacts and jagged edges; restore subtle natural skin texture, fine individual hair detail and clean white shirt fabric detail with restrained photographic sharpening. Preserve the exact person's facial identity, facial proportions, smile, teeth, expression, age, skin tone, hair style, beard, body proportions, pose, white shirt, grey studio background, square framing and lighting direction. Do not beautify, reshape features, invent accessories, add suits, alter hairstyle or expression. Keep an authentic natural studio photograph, not plastic skin, illustration or an AI glamour portrait. No text, no watermark, no frame or graphic overlays. Change only image clarity, smooth tonal gradation and photographic detail.
+
+Profile card: existing name/role, Full-stack and Applied ML focus, and a working Skills navigation control. Compact horizontal card below 1024px; stacked portrait and caption on desktop. Existing typography, themes and scroll behaviour retained.

@@ -8,7 +8,7 @@
   --bg-elevated: rgba(255, 255, 255, 0.58);
   --fg-primary: #141518;
   --fg-secondary: #484c56;
-  --fg-muted: #6c717d;
+  --fg-muted: #525762;
   --border-hairline: rgba(20, 21, 24, 0.12);
   --border-strong: rgba(20, 21, 24, 0.26);
   --accent-signal: #355078;
@@ -25,7 +25,7 @@
   --bg-elevated: rgba(20, 22, 28, 0.62);
   --fg-primary: #f2efe9;
   --fg-secondary: #a4a7b0;
-  --fg-muted: #6d727e;
+  --fg-muted: #858b97;
   --border-hairline: rgba(242, 239, 233, 0.11);
   --border-strong: rgba(242, 239, 233, 0.26);
   --accent-signal: #8da9d4;
@@ -117,6 +117,117 @@ html.lenis body {
   animation: scrollPulse 2.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
+/* Personal profile card: full-colour portrait, identity and an expertise destination. */
+.hero-composition {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+  margin-block: auto;
+  padding-block: 20px 36px;
+}
+.home-portrait { order: -1; justify-self: start; width: 100%; max-width: 380px; }
+.home-portrait-figure {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  background: var(--bg-surface);
+  box-shadow: 0 24px 70px -38px rgba(0, 0, 0, .4);
+}
+.home-portrait-figure::before {
+  content: "";
+  position: absolute;
+  inset: 9px -9px -9px 9px;
+  z-index: -1;
+  border: 1px solid var(--border-hairline);
+  border-radius: 23px;
+  pointer-events: none;
+}
+.home-portrait-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-hairline);
+  color: var(--fg-secondary);
+  font: 9px var(--font-jetbrains-mono), monospace;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.home-portrait-monogram {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  color: var(--fg-primary);
+  font-size: 9px;
+  letter-spacing: 0;
+}
+.home-portrait-index { margin-left: auto; color: var(--fg-muted); }
+.home-portrait-body { display: grid; grid-template-columns: 128px minmax(0, 1fr); align-items: center; gap: 14px; padding: 14px; margin: 0; }
+.home-portrait-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--bg-surface);
+}
+.home-portrait-image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.home-portrait-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 72%, rgba(0, 0, 0, .08));
+}
+.home-portrait-name { color: var(--fg-primary); font-size: 15px; font-weight: 600; line-height: 1.3; letter-spacing: -.025em; }
+.home-portrait-role { margin-top: 6px; color: var(--fg-secondary); font-size: 11px; line-height: 1.5; }
+.home-portrait-focus { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 12px; list-style: none; padding: 0; }
+.home-portrait-focus li { padding: 4px 7px; border: 1px solid var(--border-hairline); border-radius: 4px; color: var(--fg-secondary); font: 9px var(--font-jetbrains-mono), monospace; }
+.home-portrait-note { color: var(--fg-muted); font-size: 11px; margin-top: 8px; }
+.home-portrait-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 14px 16px;
+  border-top: 1px solid var(--border-hairline);
+  border-radius: 0 0 20px 20px;
+  color: var(--fg-primary);
+  font: 9px var(--font-jetbrains-mono), monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color .2s;
+}
+.home-portrait-link svg { width: 14px; height: 14px; transition: transform .2s; }
+.home-portrait-link:hover { background: var(--bg-elevated); }
+.home-portrait-link:hover svg { transform: translate(2px, -2px); }
+.home-portrait-link:focus-visible { outline: 2px solid var(--accent-signal); outline-offset: 4px; }
+@media (max-width: 359px) {
+  .home-portrait-body { grid-template-columns: 108px minmax(0, 1fr); gap: 10px; padding: 12px; }
+}
+@media (min-width: 1024px) {
+  .hero-composition {
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 30%);
+    gap: clamp(32px, 5vw, 72px);
+    padding-block: 44px 72px;
+  }
+  .home-portrait { order: 0; justify-self: end; width: 100%; max-width: 380px; }
+  .home-portrait-figure { width: 100%; }
+  .home-portrait-body { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 16px; }
+  .home-portrait-name { font-size: 19px; }
+  .home-portrait-role { font-size: 12px; }
+  .home-portrait-focus { margin-top: 14px; gap: 7px; }
+  .home-portrait-focus li { font-size: 10px; padding: 5px 9px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   body {
     transition: none;
@@ -127,6 +238,8 @@ html.lenis body {
     transform: translateY(0);
     opacity: 0.85;
   }
+  .home-portrait-link, .home-portrait-link svg { transition: none; }
+  .home-portrait-link:hover svg { transform: none; }
 }
 
 /* Pre-hydration intro visibility guard: prevents hero/navbar flash before GSAP reveal */

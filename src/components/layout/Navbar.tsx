@@ -85,7 +85,7 @@ export function Navbar() {
         </button>
 
         {/* Desktop spatial waypoints with animated active & hover underlines */}
-        <div className="hidden items-center gap-4 lg:flex xl:gap-6">
+        <div className="hidden items-center gap-4 xl:flex xl:gap-6">
           {PHASE_THREE_ANCHORS.map((anchor, index) => {
             const isActive = index === effectiveActiveIndex;
             return (
@@ -129,7 +129,7 @@ export function Navbar() {
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-spatial-nav"
             aria-label={mobileMenuOpen ? "Close navigation" : "Open navigation"}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-hairline bg-surface text-ink backdrop-blur-md transition-colors hover:border-hairline-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal lg:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-hairline bg-surface text-ink backdrop-blur-md transition-colors hover:border-hairline-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal xl:hidden"
           >
             <svg
               aria-hidden="true"
@@ -153,7 +153,7 @@ export function Navbar() {
       {mobileMenuOpen && (
         <div
           id="mobile-spatial-nav"
-          className="border-y border-hairline bg-canvas/95 px-5 py-5 backdrop-blur-xl sm:px-8 lg:hidden"
+          className="border-y border-hairline bg-canvas/95 px-5 py-5 backdrop-blur-xl sm:px-8 xl:hidden"
         >
           <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-ink-muted">
             {SITE_IDENTITY.phaseTag}

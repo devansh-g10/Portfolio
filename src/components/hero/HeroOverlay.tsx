@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ChapterSection } from "@/components/animation/ChapterSection";
 import { MagneticButton } from "@/components/ui/MagneticButton";
-import { PERSONAL_PROFILE } from "@/config/profile";
+import { HOME_PORTRAIT, PERSONAL_PROFILE } from "@/config/profile";
 import { useCompactViewport } from "@/hooks/useCompactViewport";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useResumeAvailability } from "@/hooks/useResumeAvailability";
@@ -124,7 +124,7 @@ export function HeroOverlay() {
           </span>
         )}
         {/* Center editorial identity composition */}
-        <div className="my-auto grid grid-cols-1 items-end gap-8 py-4 sm:py-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-10">
+        <div className="hero-composition">
           <div className="max-w-4xl">
             <div
               data-intro-reveal
@@ -213,11 +213,11 @@ export function HeroOverlay() {
 
                 <MagneticButton
                   variant="ghost"
-                  onClick={() => scrollToChapter("achievements", 1.0)}
+                  onClick={() => scrollToChapter("achievements", 0.9)}
                   className="px-3.5"
                 >
                   <span className="relative pb-0.5 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 group-hover:after:scale-x-100">
-                    Get in Touch
+                    View achievements
                   </span>
                   <span aria-hidden="true">↘</span>
                 </MagneticButton>
@@ -230,7 +230,7 @@ export function HeroOverlay() {
             </div>
           </div>
 
-          <HeroPortrait portrait={PERSONAL_PROFILE.portrait} />
+          <HeroPortrait portrait={HOME_PORTRAIT} />
         </div>
 
         {/* Bottom scroll indicator & depth telemetry */}

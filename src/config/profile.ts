@@ -14,6 +14,12 @@ export interface ProfilePortraitConfig {
   caption: string | null;
 }
 
+export const HOME_PORTRAIT: ProfilePortraitConfig = {
+  src: "/assets/profile/devansh-home-enhanced.png",
+  alt: "Devansh Maheshwari smiling in a white shirt",
+  caption: null,
+};
+
 export interface ProfileResumeConfig {
   /** Set to a verified public PDF path (e.g. "/resume.pdf") when an actual resume PDF exists. */
   href: string | null;
@@ -103,7 +109,7 @@ export const PERSONAL_PROFILE: PersonalProfileConfig = {
     },
   },
   resume: {
-    href: null,
+    href: "/assets/resume/Devansh_Maheshwari_Resume.pdf",
     filename: "Devansh_Maheshwari_Resume.pdf",
     label: "Download Resume",
     unavailableLabel: "Resume Pending",

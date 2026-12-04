@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { useState } from "react";
 import { ScrollParallax } from "@/components/animation/ScrollParallax";
-import type { ProfilePortraitConfig } from "@/config/profile";
+import { PERSONAL_PROFILE, type ProfilePortraitConfig } from "@/config/profile";
+import { scrollToChapter } from "@/lib/scroll/scrollStore";
 
 interface HeroPortraitProps {
   portrait: ProfilePortraitConfig;
@@ -25,32 +26,49 @@ export function HeroPortrait({ portrait }: HeroPortraitProps) {
     <div
       data-intro-reveal
       data-hero-portrait
-      className="hidden lg:block lg:justify-self-end"
+      className="home-portrait"
     >
       <ScrollParallax speed={-22}>
-        <figure className="relative w-64 xl:w-72">
-          <div className="relative aspect-[4/5] w-full overflow-hidden border border-hairline bg-surface">
+        <div className="home-portrait-figure">
+          <div className="home-portrait-header" aria-hidden="true">
+            <span className="home-portrait-monogram">{PERSONAL_PROFILE.monogram}</span>
+            <span>Meet the developer</span>
+            <span className="home-portrait-index">01</span>
+          </div>
+          <figure className="home-portrait-body">
+          <div className="home-portrait-frame">
             <Image
               src={portrait.src}
               alt={portrait.alt}
-              fill
-              unoptimized
-              priority
-              sizes="(max-width: 1280px) 256px, 288px"
+              width={828}
+              height={828}
+              preload
+              quality={95}
               onError={() => setHasError(true)}
-              className="object-cover grayscale contrast-[1.04] transition-transform duration-700 ease-out hover:scale-[1.03]"
+              className="home-portrait-image"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-canvas/45 via-transparent to-transparent"
+              className="home-portrait-shade"
             />
           </div>
-          {portrait.caption && (
-            <figcaption className="mt-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">
-              {portrait.caption}
-            </figcaption>
-          )}
-        </figure>
+          <figcaption className="home-portrait-caption">
+            <p className="home-portrait-name">{PERSONAL_PROFILE.name}</p>
+            <p className="home-portrait-role">{PERSONAL_PROFILE.role}</p>
+            <ul className="home-portrait-focus" aria-label="Engineering focus">
+              <li>Full-stack</li>
+              <li>Applied ML</li>
+            </ul>
+            {portrait.caption && <p className="home-portrait-note">{portrait.caption}</p>}
+          </figcaption>
+          </figure>
+          <button className="home-portrait-link" type="button" onClick={() => scrollToChapter("skills", 0.4)}>
+            <span>Explore my expertise</span>
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.4">
+              <path d="M4 16 16 4M5 4h11v11" />
+            </svg>
+          </button>
+        </div>
       </ScrollParallax>
     </div>
   );
