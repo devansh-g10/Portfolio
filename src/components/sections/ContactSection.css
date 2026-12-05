@@ -1,0 +1,62 @@
+.contact-section { position: relative; padding: 140px max(24px, calc((100vw - 1440px)/2 + 48px)) 96px; overflow: clip; }
+.contact-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(36px, 5vw, 84px); align-items: start; }
+.contact-intro { position: relative; min-width: 0; padding-top: 22px; }
+.contact-index { display: flex; align-items: center; gap: 28px; max-width: 420px; font: 11px var(--font-jetbrains-mono), monospace; letter-spacing: .2em; }
+.contact-index i { height: 1px; flex: 1; background: var(--border-strong); }
+.contact-heading { overflow: hidden; margin-top: 34px; padding-bottom: 8px; }
+.contact-heading h2 { font-family: var(--font-unbounded), sans-serif; font-size: clamp(38px, 4.55vw, 70px); font-weight: 600; line-height: 1.2; letter-spacing: -.065em; white-space: nowrap; }
+.contact-heading h2 span { color: var(--accent-signal); }
+.contact-email-block { margin-top: 70px; padding-left: 24px; border-left: 1px solid var(--fg-primary); display: flex; flex-wrap: wrap; gap: 22px; align-items: center; }
+.contact-email { min-width: 0; }
+.contact-email > span { display: block; margin-bottom: 12px; font: 11px var(--font-jetbrains-mono), monospace; letter-spacing: .3em; color: var(--accent-signal); }
+.contact-email > a { font-size: clamp(15px, 1.55vw, 23px); overflow-wrap: anywhere; }
+.contact-actions { display: flex; gap: 14px; }
+.contact-actions > * { width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid var(--border-strong); border-radius: 9px; background: var(--bg-surface); transition: border-color .25s, background .25s; }
+.contact-actions > *:hover { border-color: var(--accent-signal); background: var(--bg-elevated); }
+.contact-copy-status { min-height: 40px; padding: 10px 0 0 24px; font-size: 12px; color: var(--fg-secondary); }
+.contact-orbits { pointer-events: none; position: absolute; width: 760px; height: 400px; top: 380px; left: -120px; transform: translate(var(--orbit-x, 0px), var(--orbit-y, 0px)); transition: transform .7s ease-out; mask-image: linear-gradient(to bottom, #000, transparent 85%); }
+.contact-orbit { position: absolute; width: 850px; height: 340px; border: 1px solid var(--border-strong); border-top-color: var(--accent-signal); border-radius: 50%; transform: rotate(-24deg); }
+.contact-orbit i { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--fg-primary); box-shadow: 0 0 12px 4px var(--accent-signal); offset-path: ellipse(50% 50% at 50% 50%); offset-distance: 65%; animation: contact-orbit 22s linear infinite; }
+.contact-orbit-secondary { top: 95px; left: 190px; opacity: .4; transform: rotate(-48deg); }
+.contact-orbit-secondary i { animation-duration: 32s; animation-direction: reverse; }
+.contact-frame { position: relative; padding: clamp(24px, 3.2vw, 48px) clamp(22px, 3.1vw, 46px) 16px; border: 1px solid var(--border-strong); background: linear-gradient(125deg, var(--bg-elevated), var(--bg-surface) 48%, var(--bg-elevated)); backdrop-filter: blur(14px); clip-path: polygon(22px 0, 100% 0, 100% 100%, 22px 100%, 0 calc(100% - 22px), 0 22px); box-shadow: inset 0 0 48px var(--glow-ambient); transition: box-shadow .4s, border-color .4s; }
+.contact-frame::before, .contact-frame::after { content: ""; position: absolute; left: 0; width: 150px; height: 24px; background: linear-gradient(120deg, var(--fg-primary), transparent); opacity: .8; clip-path: polygon(22px 0, 100% 0, 90% 8px, 26px 8px, 6px 28px, 0 28px); pointer-events: none; }
+.contact-frame::before { top: 0; }
+.contact-frame::after { bottom: 0; transform: scaleY(-1); }
+.contact-frame-notch { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 30%, var(--accent-signal) 50%, transparent 70%); background-size: 300% 100%; animation: contact-border 10s linear infinite; mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; padding: 1px; }
+.contact-frame:focus-within { border-color: var(--accent-signal); box-shadow: inset 0 0 60px var(--glow-ambient), 0 0 25px var(--glow-ambient); }
+.contact-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.contact-field { position: relative; min-width: 0; margin-bottom: 18px; }
+.contact-field label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.contact-field input, .contact-field textarea { width: 100%; display: block; border: 1px solid var(--border-strong); border-radius: 0; padding: 17px; color: var(--fg-primary); background: color-mix(in srgb, var(--bg-canvas) 28%, transparent); font: inherit; font-size: 16px; outline: none; transition: border-color .25s, box-shadow .25s, background .25s; }
+.contact-field input { height: 58px; }
+.contact-field textarea { min-height: 190px; max-height: 420px; resize: vertical; }
+.contact-field input::placeholder, .contact-field textarea::placeholder { color: var(--fg-secondary); opacity: 1; }
+.contact-field input:focus, .contact-field textarea:focus { border-color: var(--accent-signal); box-shadow: 0 0 0 1px var(--accent-signal), inset 3px 0 var(--accent-signal); background: var(--bg-surface); }
+.contact-field [aria-invalid=true] { border-color: #bf6464; }
+.contact-error { display: block; color: #ae4242; font-size: 12px; line-height: 1.4; }
+.dark .contact-error { color: #f2a5a5; }
+.contact-error:not(:empty) { padding-top: 6px; }
+.contact-trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.contact-submit { width: 100%; height: 54px !important; border-radius: 0 !important; margin-top: 8px; font-family: var(--font-space-grotesk), sans-serif !important; font-size: 15px !important; text-transform: none !important; letter-spacing: .13em !important; }
+.contact-submit > span { width: 100%; justify-content: center; }
+.contact-arrow { position: absolute; right: 22px; font-size: 26px; line-height: 1; }
+.contact-status { min-height: 36px; margin-top: 12px; font-size: 12px; line-height: 1.5; color: var(--fg-secondary); }
+.contact-frame[data-state=success] { border-color: var(--accent-signal); }
+.contact-frame[data-state=error] .contact-status { color: #ae4242; }
+.dark .contact-frame[data-state=error] .contact-status { color: #f2a5a5; }
+.contact-spinner { width: 15px; height: 15px; border: 1px solid currentColor; border-top-color: transparent; border-radius: 50%; animation: contact-spin .8s linear infinite; }
+.contact-footer { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 100px; padding-top: 20px; border-top: 1px solid var(--border-strong); font-size: 11px; text-transform: uppercase; letter-spacing: .2em; }
+.contact-footer button { min-height: 44px; text-transform: uppercase; color: var(--fg-secondary); display: flex; align-items: center; gap: 14px; }
+.contact-footer button span { font-size: 24px; }
+.contact-section button { cursor: pointer; }
+.contact-section button:disabled { cursor: wait; }
+.contact-section a:focus-visible, .contact-section button:focus-visible { outline: 2px solid var(--accent-signal); outline-offset: 5px; }
+.contact-layout:not([data-visible=true]) .contact-orbit i, .contact-layout:not([data-visible=true]) .contact-frame-notch { animation-play-state: paused; }
+@keyframes contact-orbit { from { offset-distance: 65%; } to { offset-distance: 165%; } }
+@keyframes contact-spin { to { transform: rotate(360deg); } }
+@keyframes contact-border { to { background-position: 300% 0; } }
+@media (min-width: 1600px) { .contact-section { padding-top: 160px; } }
+@media (max-width: 1000px) { .contact-section { padding-top: 110px; } .contact-layout { grid-template-columns: 1fr; gap: 38px; max-width: 700px; margin-inline: auto; } .contact-heading h2 { font-size: clamp(38px, 7.2vw, 68px); } .contact-email-block { margin-top: 34px; } .contact-orbits { top: 140px; opacity: .35; } .contact-frame { padding: 30px 28px 14px; } .contact-footer { margin-top: 60px; } }
+@media (max-width: 480px) { .contact-section { padding-inline: 20px; padding-bottom: 100px; } .contact-field-row { grid-template-columns: 1fr; gap: 0; } .contact-frame { padding: 28px 20px 12px; } .contact-email-block { padding-left: 16px; gap: 18px; } .contact-email > a { font-size: 16px; } .contact-footer { font-size: 9px; letter-spacing: .12em; gap: 16px; } .contact-heading h2 { font-size: clamp(30px, 8.5vw, 42px); } }
+@media (prefers-reduced-motion: reduce) { .contact-section *, .contact-section *::before, .contact-section *::after { animation: none !important; transition: none !important; } .contact-orbits { transform: none; } }

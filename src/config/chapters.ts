@@ -5,7 +5,7 @@ export type PortfolioChapterId =
   | "projects"
   | "experience"
   | "achievements"
-  | "coding";
+  | "contact";
 
 export interface ChapterCameraWaypoint {
   position: readonly [number, number, number];
@@ -200,18 +200,18 @@ export const PORTFOLIO_CHAPTERS: readonly PortfolioChapterConfig[] = [
     },
   },
   {
-    id: "coding",
+    id: "contact",
     index: "07",
-    label: "Coding",
-    eyebrow: "06 / CODING JOURNEY",
-    placeholderTitle: "Consistency builds mastery.",
-    placeholderSummary: "Public contributions and problem solving.",
+    label: "Contact",
+    eyebrow: "07 / Contact",
+    placeholderTitle: "Contact Me.",
+    placeholderSummary: "",
     layoutAlign: "left",
     waypointProgress: 1,
-    camera: { position: [0, 0.1, 0.6], target: [0, 0.04, -8.8], fov: 48, roll: 0 },
+    camera: { position: [0, 0.1, 0.5], target: [0, 0, -9], fov: 48, roll: 0 },
     environment: {
       fogMultiplier: 0.98, keyLightMultiplier: 1.02, rimLightMultiplier: 1.12,
-      glowOpacityMultiplier: 1, glowScale: 1.04, dustTiltY: 1.1,
+      glowOpacityMultiplier: 1, glowScale: 1.04, dustTiltY: 1.12,
     },
   },
 ] as const;

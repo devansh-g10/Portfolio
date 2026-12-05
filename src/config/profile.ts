@@ -56,6 +56,7 @@ export interface ProfileAboutConfig {
 }
 
 export interface PersonalProfileConfig {
+  email: string;
   name: string;
   firstName: string;
   lastName: string;
@@ -71,6 +72,7 @@ export interface PersonalProfileConfig {
 }
 
 export const PERSONAL_PROFILE: PersonalProfileConfig = {
+  email: "devanshmaheshwari3011@gmail.com",
   name: "Devansh Maheshwari",
   firstName: "Devansh",
   lastName: "Maheshwari",

@@ -515,6 +515,14 @@ No `LICENSE` file is currently present in the repository root. Until a license f
 
 ## Author and Contact
 
+The final section is **07 Contact** (Coding remains removed). Its public Gmail address is configured in `src/config/profile.ts`.
+
+Contact delivery uses the server-only `/api/contact` route. Configure `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `UPSTASH_REDIS_REST_URL`, and `UPSTASH_REDIS_REST_TOKEN` in Vercel for the deployment environment, then redeploy. Use a Resend-verified sender; the visitor's address is used only as Reply-To. Do not put credentials in client code or `NEXT_PUBLIC_` variables. See `.env.example` for local setup.
+
+The route validates and bounds input, checks same-origin requests, rejects honeypot/instant submissions, and uses atomic Redis counters (five requests per IP per ten minutes and five per email per hour). It fails closed if rate limiting or delivery is unavailable. Identical messages share a Resend idempotency key for the provider's 24-hour deduplication window. This is basic spam protection, not a CAPTCHA. No email content or raw IP is stored in Redis.
+
+Run `node --test tests/contact.test.mjs` on Node 22.15+ to test the actual route with mocked external services. These tests establish acceptance handling, not real inbox delivery. After deployment, submit one uniquely titled message, confirm Resend reports delivery and verify it arrives in Gmail with the correct Reply-To. A provider acceptance ID alone does not prove inbox arrival.
+
 **Devansh Maheshwari** — Software Engineer & ML Developer
 
 - **GitHub:** [github.com/devansh-g10](https://github.com/devansh-g10)

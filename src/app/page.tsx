@@ -5,7 +5,7 @@ import { ExpertiseSection } from "@/components/sections/ExpertiseSection";
 import { JourneySection } from "@/components/sections/JourneySection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { RecognitionSection } from "@/components/sections/RecognitionSection";
-import { CodingSection } from "@/components/sections/CodingSection";
+import { ContactSection } from "@/components/sections/ContactSection";
 
 export default function Home() {
   return (
@@ -16,7 +16,7 @@ export default function Home() {
       <ProjectsSection />
       <JourneySection />
       <RecognitionSection />
-      <CodingSection />
+      <ContactSection />
       <ScrollProgressRail />
     </main>
   );

@@ -1,18 +1,71 @@
-export type ExpertiseIconKind =
-  | "architecture"
-  | "intelligence"
-  | "fullstack"
-  | "tooling";
+export type ExpertiseCategoryIconKind =
+  | "ai-ml"
+  | "languages"
+  | "generative-ai"
+  | "data-science"
+  | "web-dev"
+  | "databases"
+  | "tools"
+  | "cs-fundamentals";
+
+export type SkillLogoId =
+  | "machine-learning"
+  | "deep-learning"
+  | "tensorflow"
+  | "keras"
+  | "scikit-learn"
+  | "neural-net"
+  | "python"
+  | "java"
+  | "typescript"
+  | "javascript"
+  | "sql"
+  | "gemini"
+  | "mistral"
+  | "langchain"
+  | "ai-api"
+  | "numpy"
+  | "pillow"
+  | "supervised-learning"
+  | "unsupervised-learning"
+  | "reinforcement-learning"
+  | "react"
+  | "nextjs"
+  | "fastapi"
+  | "nodejs"
+  | "expressjs"
+  | "tailwindcss"
+  | "threejs"
+  | "gsap"
+  | "postgresql"
+  | "mongodb"
+  | "mysql"
+  | "redis"
+  | "prisma"
+  | "git"
+  | "github"
+  | "vite"
+  | "bullmq"
+  | "eslint"
+  | "dsa"
+  | "oop"
+  | "dbms"
+  | "system-architecture";
+
+export interface SkillItemConfig {
+  id: string;
+  name: string;
+  logo: SkillLogoId;
+  /** Highlights primary focus technologies (AI, ML, Deep Learning, Python, Java) cleanly without percentages. */
+  featured?: boolean;
+}
 
 export interface ExpertiseCategoryConfig {
   id: string;
-  index: string;
-  fullTitle: string;
-  titleLine1: string;
-  titleLine2: string;
-  icon: ExpertiseIconKind;
-  description: string;
-  focusTags: readonly string[];
+  title: string;
+  icon: ExpertiseCategoryIconKind;
+  priority?: boolean;
+  skills: readonly SkillItemConfig[];
 }
 
 export interface TechnicalExpertiseSectionConfig {
@@ -23,73 +76,282 @@ export interface TechnicalExpertiseSectionConfig {
 }
 
 export const TECHNICAL_EXPERTISE_CONFIG: TechnicalExpertiseSectionConfig = {
-  eyebrow: "03 / Technical Expertise",
-  title: "My Expertise",
-  subtitle:
-    "Foundational engineering discipline combined with applied machine learning and interactive web execution.",
+  eyebrow: "03 / TECHNICAL SKILLS",
+  title: "Technical Skills",
+  subtitle: "Technologies, frameworks and tools I work with.",
   categories: [
     {
-      id: "software-engineering",
-      index: "01",
-      fullTitle: "Software Engineering",
-      titleLine1: "Software",
-      titleLine2: "Engineering",
-      icon: "architecture",
-      description:
-        "Designing clean, modular architectures grounded in algorithms, strong typing, predictable state flow, and maintainable code structure.",
-      focusTags: [
-        "Algorithms & Data Structures",
-        "TypeScript",
-        "Clean Architecture",
-        "Performance Optimization",
-      ],
-    },
-    {
       id: "ai-ml",
-      index: "02",
-      fullTitle: "Artificial Intelligence & Machine Learning",
-      titleLine1: "Artificial Intelligence",
-      titleLine2: "& Machine Learning",
-      icon: "intelligence",
-      description:
-        "Engineering machine learning solutions, structured data pipelines, and intelligent software systems built for practical evaluation and integration.",
-      focusTags: [
-        "Machine Learning",
-        "Applied AI",
-        "Data Processing",
-        "Model Workflows",
+      title: "AI & Machine Learning",
+      icon: "ai-ml",
+      priority: true,
+      skills: [
+        {
+          id: "machine-learning",
+          name: "Machine Learning",
+          logo: "machine-learning",
+          featured: true,
+        },
+        {
+          id: "deep-learning",
+          name: "Deep Learning",
+          logo: "deep-learning",
+          featured: true,
+        },
+        {
+          id: "tensorflow",
+          name: "TensorFlow",
+          logo: "tensorflow",
+          featured: true,
+        },
+        {
+          id: "keras",
+          name: "Keras",
+          logo: "keras",
+        },
+        {
+          id: "scikit-learn",
+          name: "Scikit-learn",
+          logo: "scikit-learn",
+        },
+        {
+          id: "efficientnet",
+          name: "EfficientNetB0",
+          logo: "neural-net",
+        },
       ],
     },
     {
-      id: "full-stack",
-      index: "03",
-      fullTitle: "Full-Stack Development",
-      titleLine1: "Full-Stack",
-      titleLine2: "Development",
-      icon: "fullstack",
-      description:
-        "Crafting end-to-end web applications uniting App Router architecture, responsive UI systems, GSAP choreography, and real-time Three.js WebGL.",
-      focusTags: [
-        "Next.js",
-        "React",
-        "Three.js / R3F",
-        "Tailwind CSS & GSAP",
+      id: "programming-languages",
+      title: "Programming Languages",
+      icon: "languages",
+      priority: true,
+      skills: [
+        {
+          id: "python",
+          name: "Python",
+          logo: "python",
+          featured: true,
+        },
+        {
+          id: "java",
+          name: "Java",
+          logo: "java",
+          featured: true,
+        },
+        {
+          id: "typescript",
+          name: "TypeScript",
+          logo: "typescript",
+        },
+        {
+          id: "javascript",
+          name: "JavaScript",
+          logo: "javascript",
+        },
+        {
+          id: "sql",
+          name: "SQL",
+          logo: "sql",
+        },
+      ],
+    },
+    {
+      id: "generative-ai",
+      title: "Generative AI",
+      icon: "generative-ai",
+      skills: [
+        {
+          id: "gemini",
+          name: "Google Gemini AI",
+          logo: "gemini",
+          featured: true,
+        },
+        {
+          id: "mistral",
+          name: "Mistral AI",
+          logo: "mistral",
+        },
+        {
+          id: "langchain",
+          name: "LangChain",
+          logo: "langchain",
+        },
+        {
+          id: "ai-api-integration",
+          name: "AI API Integration",
+          logo: "ai-api",
+        },
+      ],
+    },
+    {
+      id: "data-science",
+      title: "Data Science",
+      icon: "data-science",
+      skills: [
+        {
+          id: "numpy",
+          name: "NumPy",
+          logo: "numpy",
+        },
+        {
+          id: "pillow",
+          name: "Pillow",
+          logo: "pillow",
+        },
+        {
+          id: "supervised-learning",
+          name: "Supervised Learning",
+          logo: "supervised-learning",
+        },
+        {
+          id: "unsupervised-learning",
+          name: "Unsupervised Learning",
+          logo: "unsupervised-learning",
+        },
+        {
+          id: "reinforcement-learning",
+          name: "Reinforcement Learning",
+          logo: "reinforcement-learning",
+        },
+      ],
+    },
+    {
+      id: "web-development",
+      title: "Web Development",
+      icon: "web-dev",
+      skills: [
+        {
+          id: "react",
+          name: "React",
+          logo: "react",
+        },
+        {
+          id: "nextjs",
+          name: "Next.js",
+          logo: "nextjs",
+        },
+        {
+          id: "fastapi",
+          name: "FastAPI",
+          logo: "fastapi",
+        },
+        {
+          id: "nodejs",
+          name: "Node.js",
+          logo: "nodejs",
+        },
+        {
+          id: "expressjs",
+          name: "Express.js",
+          logo: "expressjs",
+        },
+        {
+          id: "tailwindcss",
+          name: "Tailwind CSS",
+          logo: "tailwindcss",
+        },
+        {
+          id: "threejs",
+          name: "Three.js",
+          logo: "threejs",
+        },
+        {
+          id: "gsap",
+          name: "GSAP",
+          logo: "gsap",
+        },
+      ],
+    },
+    {
+      id: "databases",
+      title: "Databases",
+      icon: "databases",
+      skills: [
+        {
+          id: "postgresql",
+          name: "PostgreSQL",
+          logo: "postgresql",
+        },
+        {
+          id: "mongodb",
+          name: "MongoDB",
+          logo: "mongodb",
+        },
+        {
+          id: "mysql",
+          name: "MySQL",
+          logo: "mysql",
+        },
+        {
+          id: "redis",
+          name: "Redis",
+          logo: "redis",
+        },
+        {
+          id: "prisma",
+          name: "Prisma",
+          logo: "prisma",
+        },
       ],
     },
     {
       id: "developer-tools",
-      index: "04",
-      fullTitle: "Developer Tools",
-      titleLine1: "Developer",
-      titleLine2: "Tools",
-      icon: "tooling",
-      description:
-        "Maintaining disciplined engineering workflows across version control, static type checking, linting, browser diagnostics, and reproducible builds.",
-      focusTags: [
-        "Git & GitHub",
-        "Node.js",
-        "ESLint & TypeScript",
-        "Lenis & Build Tooling",
+      title: "Developer Tools",
+      icon: "tools",
+      skills: [
+        {
+          id: "git",
+          name: "Git",
+          logo: "git",
+        },
+        {
+          id: "github",
+          name: "GitHub",
+          logo: "github",
+        },
+        {
+          id: "vite",
+          name: "Vite",
+          logo: "vite",
+        },
+        {
+          id: "bullmq",
+          name: "BullMQ",
+          logo: "bullmq",
+        },
+        {
+          id: "eslint",
+          name: "ESLint",
+          logo: "eslint",
+        },
+      ],
+    },
+    {
+      id: "cs-fundamentals",
+      title: "Computer Science Fundamentals",
+      icon: "cs-fundamentals",
+      skills: [
+        {
+          id: "dsa",
+          name: "Data Structures & Algorithms",
+          logo: "dsa",
+        },
+        {
+          id: "oop",
+          name: "Object-Oriented Programming",
+          logo: "oop",
+        },
+        {
+          id: "dbms",
+          name: "DBMS",
+          logo: "dbms",
+        },
+        {
+          id: "system-architecture",
+          name: "System Architecture",
+          logo: "system-architecture",
+        },
       ],
     },
   ],

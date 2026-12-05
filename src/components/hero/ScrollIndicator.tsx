@@ -70,7 +70,7 @@ export function ScrollIndicator() {
         <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted sm:tracking-[0.18em]">
           Depth
         </span>
-        <div className="relative h-px w-12 overflow-hidden bg-[var(--track-rail)] sm:w-28">
+        <div className="relative h-px w-8 overflow-hidden bg-[var(--track-rail)] sm:w-28">
           <div
             ref={progressFillRef}
             className="h-full w-full origin-left bg-[var(--track-fill)] will-change-transform"
