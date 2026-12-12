@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProjectCaseStudy } from "@/components/projects/ProjectCaseStudy";
@@ -34,7 +35,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function ProjectCaseStudyPage({
+async function CaseStudyContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -54,5 +55,17 @@ export default async function ProjectCaseStudyPage({
       previousProject={previous}
       nextProject={next}
     />
+  );
+}
+
+export default function ProjectCaseStudyPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense fallback={<div className="min-h-dvh w-full" />}>
+      <CaseStudyContent params={params} />
+    </Suspense>
   );
 }

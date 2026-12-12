@@ -339,6 +339,7 @@ export function JourneySection() {
 
       // 4. Desktop continuity exit into Chapter 06 (#achievements).
       if (!isCompact) {
+        const chapterTrigger = stage.closest("[data-chapter]") ?? stage;
         gsap.fromTo(
           stage,
           { opacity: 1, y: 0 },
@@ -347,7 +348,7 @@ export function JourneySection() {
             y: -22,
             ease: "none",
             scrollTrigger: {
-              trigger: "#experience",
+              trigger: chapterTrigger,
               start: "bottom 56%",
               end: "bottom top",
               scrub: true,

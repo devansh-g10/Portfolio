@@ -103,7 +103,7 @@ export const PORTFOLIO_CHAPTERS: readonly PortfolioChapterConfig[] = [
     id: "skills",
     index: "03",
     label: "Skills",
-    eyebrow: "03 / Technical Expertise",
+    eyebrow: "03 / Technical Skills",
     placeholderTitle: "My Expertise",
     placeholderSummary:
       "Core capabilities spanning software engineering, AI/ML, full-stack development, and tooling.",
@@ -153,7 +153,7 @@ export const PORTFOLIO_CHAPTERS: readonly PortfolioChapterConfig[] = [
     id: "experience",
     index: "05",
     label: "Experience",
-    eyebrow: "04 / My Journey",
+    eyebrow: "05 / My Journey",
     placeholderTitle: "Every step. A new milestone.",
     placeholderSummary:
       "Chronological software engineering trajectory and verified computer science education.",
@@ -178,7 +178,7 @@ export const PORTFOLIO_CHAPTERS: readonly PortfolioChapterConfig[] = [
     id: "achievements",
     index: "06",
     label: "Achievements",
-    eyebrow: "05 / Recognition",
+    eyebrow: "06 / Recognition",
     placeholderTitle: "Beyond the code.",
     placeholderSummary:
       "Learning, building, competing and growing.",

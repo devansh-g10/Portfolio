@@ -25,7 +25,12 @@ export type SkillLogoId =
   | "langchain"
   | "ai-api"
   | "numpy"
-  | "pillow"
+  | "pandas"
+  | "matplotlib"
+  | "seaborn"
+  | "data-analysis"
+  | "regression"
+  | "classification"
   | "supervised-learning"
   | "unsupervised-learning"
   | "reinforcement-learning"
@@ -87,15 +92,15 @@ export const TECHNICAL_EXPERTISE_CONFIG: TechnicalExpertiseSectionConfig = {
       priority: true,
       skills: [
         {
-          id: "machine-learning",
-          name: "Machine Learning",
-          logo: "machine-learning",
+          id: "regression",
+          name: "Regression",
+          logo: "regression",
           featured: true,
         },
         {
-          id: "deep-learning",
-          name: "Deep Learning",
-          logo: "deep-learning",
+          id: "classification",
+          name: "Classification",
+          logo: "classification",
           featured: true,
         },
         {
@@ -113,11 +118,6 @@ export const TECHNICAL_EXPERTISE_CONFIG: TechnicalExpertiseSectionConfig = {
           id: "scikit-learn",
           name: "Scikit-learn",
           logo: "scikit-learn",
-        },
-        {
-          id: "efficientnet",
-          name: "EfficientNetB0",
-          logo: "neural-net",
         },
       ],
     },
@@ -140,47 +140,9 @@ export const TECHNICAL_EXPERTISE_CONFIG: TechnicalExpertiseSectionConfig = {
           featured: true,
         },
         {
-          id: "typescript",
-          name: "TypeScript",
-          logo: "typescript",
-        },
-        {
           id: "javascript",
           name: "JavaScript",
           logo: "javascript",
-        },
-        {
-          id: "sql",
-          name: "SQL",
-          logo: "sql",
-        },
-      ],
-    },
-    {
-      id: "generative-ai",
-      title: "Generative AI",
-      icon: "generative-ai",
-      skills: [
-        {
-          id: "gemini",
-          name: "Google Gemini AI",
-          logo: "gemini",
-          featured: true,
-        },
-        {
-          id: "mistral",
-          name: "Mistral AI",
-          logo: "mistral",
-        },
-        {
-          id: "langchain",
-          name: "LangChain",
-          logo: "langchain",
-        },
-        {
-          id: "ai-api-integration",
-          name: "AI API Integration",
-          logo: "ai-api",
         },
       ],
     },
@@ -195,24 +157,24 @@ export const TECHNICAL_EXPERTISE_CONFIG: TechnicalExpertiseSectionConfig = {
           logo: "numpy",
         },
         {
-          id: "pillow",
-          name: "Pillow",
-          logo: "pillow",
+          id: "pandas",
+          name: "Pandas",
+          logo: "pandas",
         },
         {
-          id: "supervised-learning",
-          name: "Supervised Learning",
-          logo: "supervised-learning",
+          id: "matplotlib",
+          name: "Matplotlib",
+          logo: "matplotlib",
         },
         {
-          id: "unsupervised-learning",
-          name: "Unsupervised Learning",
-          logo: "unsupervised-learning",
+          id: "seaborn",
+          name: "Seaborn",
+          logo: "seaborn",
         },
         {
-          id: "reinforcement-learning",
-          name: "Reinforcement Learning",
-          logo: "reinforcement-learning",
+          id: "data-analysis",
+          name: "Data Analysis",
+          logo: "data-analysis",
         },
       ],
     },
@@ -324,33 +286,6 @@ export const TECHNICAL_EXPERTISE_CONFIG: TechnicalExpertiseSectionConfig = {
           id: "eslint",
           name: "ESLint",
           logo: "eslint",
-        },
-      ],
-    },
-    {
-      id: "cs-fundamentals",
-      title: "Computer Science Fundamentals",
-      icon: "cs-fundamentals",
-      skills: [
-        {
-          id: "dsa",
-          name: "Data Structures & Algorithms",
-          logo: "dsa",
-        },
-        {
-          id: "oop",
-          name: "Object-Oriented Programming",
-          logo: "oop",
-        },
-        {
-          id: "dbms",
-          name: "DBMS",
-          logo: "dbms",
-        },
-        {
-          id: "system-architecture",
-          name: "System Architecture",
-          logo: "system-architecture",
         },
       ],
     },

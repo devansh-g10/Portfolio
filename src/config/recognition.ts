@@ -57,7 +57,7 @@ export interface ViewerDocument {
 }
 
 export const RECOGNITION_SECTION_CONFIG = {
-  eyebrow: "05 / RECOGNITION",
+  eyebrow: "06 / RECOGNITION",
   headingLines: ["Beyond", "the code."] as const,
   supportingText: "Learning, building, competing and growing.",
   categories: [

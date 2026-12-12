@@ -62,6 +62,7 @@ export function ExpertiseSection() {
 
       // Desktop continuity exit when scrolling from Skills toward Projects.
       if (!isCompact) {
+        const chapterTrigger = stage.closest("[data-chapter]") ?? stage;
         gsap.fromTo(
           stage,
           { opacity: 1, y: 0 },
@@ -70,7 +71,7 @@ export function ExpertiseSection() {
             y: -24,
             ease: "none",
             scrollTrigger: {
-              trigger: "#skills",
+              trigger: chapterTrigger,
               start: "bottom 56%",
               end: "bottom top",
               scrub: true,

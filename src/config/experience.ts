@@ -22,7 +22,7 @@ export interface ExperienceEntryConfig {
 }
 
 export const JOURNEY_SECTION_CONFIG = {
-  eyebrow: "04 / MY JOURNEY",
+  eyebrow: "05 / MY JOURNEY",
   headingLines: ["Every step.", "A new milestone."] as const,
   introduction:
     "Chronological record of formal computer science education and verified engineering milestones. Provisional records remain concealed in production until supporting documentation and dates are verified.",

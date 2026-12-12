@@ -48,8 +48,9 @@ export function HeroOverlay() {
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
+      const chapterTrigger = stage.closest("[data-chapter]") ?? stage;
       const makeTrigger = (): ScrollTrigger.Vars => ({
-        trigger: "#zenith",
+        trigger: chapterTrigger,
         start: "top top",
         end: "bottom top",
         scrub: true,

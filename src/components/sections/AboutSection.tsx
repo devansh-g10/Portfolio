@@ -189,8 +189,9 @@ export function AboutSection() {
         );
       }
 
-      // 5. Desktop depth exit transition toward Technical Expertise.
+      // 5. Desktop depth exit transition toward Technical Skills.
       if (!isCompact) {
+        const chapterTrigger = stage.closest("[data-chapter]") ?? stage;
         gsap.fromTo(
           stage,
           { opacity: 1, y: 0 },
@@ -199,7 +200,7 @@ export function AboutSection() {
             y: -26,
             ease: "none",
             scrollTrigger: {
-              trigger: "#about",
+              trigger: chapterTrigger,
               start: "bottom 56%",
               end: "bottom top",
               scrub: true,
@@ -433,14 +434,14 @@ export function AboutSection() {
 
                   <div className="mt-6 flex items-center justify-between gap-4">
                     <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-muted">
-                      Next · Technical Expertise
+                      Next · Technical Skills
                     </span>
                     <button
                       type="button"
                       onClick={() => scrollToChapter("skills", 0.4)}
                       className="group inline-flex cursor-pointer items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-secondary transition-colors duration-300 hover:text-ink"
                     >
-                      <span>View 2×2 Stack</span>
+                      <span>View Technical Skills</span>
                       <span
                         aria-hidden="true"
                         className="transition-transform duration-300 group-hover:translate-x-1"

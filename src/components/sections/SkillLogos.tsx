@@ -332,21 +332,106 @@ export function SkillLogo({
         </svg>
       );
 
-    case "pillow":
+    case "pandas":
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+          <rect x="6" y="3" width="2.4" height="5.5" rx="0.5" fill="#3B82F6" />
+          <rect x="6" y="10.2" width="2.4" height="2.4" rx="0.5" fill="#F59E0B" />
+          <rect x="6" y="14.2" width="2.4" height="5.8" rx="0.5" fill="#3B82F6" />
+          <rect x="10.8" y="4" width="2.4" height="17" rx="0.5" fill="currentColor" />
+          <rect x="15.6" y="3" width="2.4" height="5.8" rx="0.5" fill="#3B82F6" />
+          <rect x="15.6" y="10.4" width="2.4" height="2.4" rx="0.5" fill="#EC4899" />
+          <rect x="15.6" y="14.4" width="2.4" height="5.6" rx="0.5" fill="#3B82F6" />
+        </svg>
+      );
+
+    case "regression":
       return (
         <svg
           viewBox="0 0 24 24"
           fill="none"
-          stroke="#38BDF8"
+          stroke="#3B82F6"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          className={className}
+          aria-hidden="true"
+        >
+          <path d="M4 19V5M4 19h16" />
+          <path d="M6.5 16L18.5 7" stroke="#0284C7" />
+          <circle cx="9" cy="11.5" r="1.4" fill="#10B981" stroke="none" />
+          <circle cx="13.5" cy="12" r="1.4" fill="#10B981" stroke="none" />
+          <circle cx="17" cy="9.5" r="1.4" fill="#10B981" stroke="none" />
+        </svg>
+      );
+
+    case "classification":
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#8B5CF6"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          className={className}
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="5.5" r="2" fill="#8B5CF6" fillOpacity="0.25" />
+          <circle cx="6.5" cy="17.5" r="2" fill="#3B82F6" fillOpacity="0.25" stroke="#3B82F6" />
+          <circle cx="17.5" cy="17.5" r="2" fill="#10B981" fillOpacity="0.25" stroke="#10B981" />
+          <path d="M12 7.5v3.8M12 11.3l-4.6 4.4M12 11.3l4.6 4.4" />
+        </svg>
+      );
+
+    case "matplotlib":
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+          <circle
+            cx="12"
+            cy="12"
+            r="8.5"
+            fill="none"
+            stroke="#11557C"
+            strokeWidth="1.4"
+          />
+          <path fill="#11557C" d="M12 12L12 3.5A8.5 8.5 0 0 1 19.6 8.3Z" />
+          <path fill="#E15759" d="M12 12L19.6 8.3A8.5 8.5 0 0 1 16 19.5Z" />
+          <path fill="#F28E2B" d="M12 12L16 19.5A8.5 8.5 0 0 1 5.2 17Z" />
+          <path fill="#59A14F" d="M12 12L5.2 17A8.5 8.5 0 0 1 12 3.5Z" />
+        </svg>
+      );
+
+    case "seaborn":
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+          <path
+            fill="#4C72B0"
+            d="M3 16c2.5-6 5.5-9.5 9-9.5S17.5 10 21 16c-3 2.5-6 3.5-9 3.5S6 18.5 3 16z"
+            fillOpacity="0.85"
+          />
+          <path
+            fill="#55A868"
+            d="M4.5 16.5c2-4 4.8-6.5 7.5-6.5s5.5 2.5 7.5 6.5c-2.5 1.8-5 2.5-7.5 2.5s-5-.7-7.5-2.5z"
+            fillOpacity="0.9"
+          />
+        </svg>
+      );
+
+    case "data-analysis":
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#0EA5E9"
           strokeWidth="1.8"
           strokeLinecap="round"
           strokeLinejoin="round"
           className={className}
           aria-hidden="true"
         >
-          <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
-          <circle cx="8.5" cy="9.5" r="1.4" fill="#FBBF24" stroke="none" />
-          <path d="M4.5 17l4.5-4.5 3.5 3 3-3.5 5 5" />
+          <path d="M4 19V5M4 19h16" />
+          <rect x="7.5" y="13" width="2.4" height="4" rx="0.5" fill="#0EA5E9" />
+          <rect x="12" y="10" width="2.4" height="7" rx="0.5" fill="#38BDF8" />
+          <rect x="16.5" y="7" width="2.4" height="10" rx="0.5" fill="#6366F1" stroke="#6366F1" />
         </svg>
       );
 
